@@ -21,3 +21,6 @@ def health():
         "status": "ok" if db_ok else "degraded",
         "db": "connected" if db_ok else "disconnected",
     }
+
+
+#uvicorn app.main:app --reload --reload-dir app --port 8000

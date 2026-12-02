@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     debug: bool = False
     database_url: str = "postgresql+psycopg://repopilot:repopilot_dev@127.0.0.1:5433/repopilot"
     gemini_api_key: str = ""
+    groq_api_key: str = ""
 
 
 settings = Settings()

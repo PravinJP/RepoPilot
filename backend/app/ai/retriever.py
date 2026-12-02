@@ -38,6 +38,8 @@ def retrieve_relevant_chunks(db: Session, repository_id: int, question: str, top
         FROM code_chunks c
         JOIN embeddings e ON c.id = e.chunk_id
         WHERE c.repository_id = :repo_id
+        AND LENGTH(c.content) > 50
+        AND c.symbol_name != ''
         ORDER BY distance ASC
         LIMIT :top_k
     """)
