@@ -20,3 +20,6 @@ class RepositoryResponse(BaseModel):
     local_path: str | None = None
 
     model_config = {"from_attributes": True}
+
+class QueryRequest(BaseModel):
+    question: str
