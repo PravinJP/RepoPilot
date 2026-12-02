@@ -1,11 +1,16 @@
+from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+ENV_FILE_PATH = Path(__file__).resolve().parent.parent.parent.parent / ".env"
+
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(env_file=str(ENV_FILE_PATH), env_file_encoding="utf-8")
 
     app_name: str = "RepoPilot Core"
     debug: bool = False
     database_url: str = "postgresql+psycopg://repopilot:repopilot_dev@127.0.0.1:5433/repopilot"
+    gemini_api_key: str = ""
+
 
 settings = Settings()

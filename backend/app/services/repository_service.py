@@ -4,12 +4,14 @@ from pathlib import Path
 from git import Repo as GitRepo
 from sqlalchemy.orm import Session
 
+from app.ai.embedder import embed_all_chunks
 from app.ai.ingestion import walk_python_files
 from app.ai.parser import parse_file
 from app.models.code_chunk import CodeChunk
 from app.repositories.repository_repository import RepositoryRepository
 
 CLONE_BASE_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "repos"
+
 
 class RepositoryService:
     def __init__(self, db: Session):
@@ -55,6 +57,9 @@ class RepositoryService:
                 file_count=len(files),
                 local_path=str(local_path),
             )
+            
+            print(f"Starting embeddings for repo {repo_record.id}...")
+            embed_all_chunks(self.db, repo_record.id)
 
             return {
                 "id": updated.id,
