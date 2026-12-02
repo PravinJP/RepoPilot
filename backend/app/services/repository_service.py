@@ -1,6 +1,7 @@
 import shutil
 from pathlib import Path
 
+import requests
 from git import Repo as GitRepo
 from sqlalchemy.orm import Session
 
@@ -21,6 +22,19 @@ class RepositoryService:
     def ingest_from_url(self, url: str) -> dict:
         if "github.com" not in url:
             raise ValueError("Only GitHub URLs are supported")
+
+        # --- NEW: Check if the repo is public before cloning ---
+        api_url = url.replace("https://github.com/", "https://api.github.com/repos/").rstrip("/").replace(".git", "")
+        
+        try:
+            response = requests.get(api_url, timeout=5)
+            if response.status_code == 404:
+                raise ValueError("Repository not found. It may be a private repository or the URL is incorrect.")
+            elif response.status_code != 200:
+                raise ValueError(f"GitHub API error: {response.status_code}. Please try again.")
+        except requests.exceptions.RequestException:
+            raise ValueError("Could not reach GitHub to verify the repository. Please check your internet connection.")
+        # ---------------------------------------------------------
 
         repo_record = self.repo_repo.create(url)
 

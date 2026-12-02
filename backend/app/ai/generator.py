@@ -26,13 +26,28 @@ Question: {question}
 """
 
     
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-20b", 
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt}
-        ],
-        temperature=0.1, 
-    )
+    try:
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-20b",
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt}
+            ],
+            temperature=0.1,
+        )
+        return response.choices[0].message.content
 
-    return response.choices[0].message.content
+    except Exception as e:
+        error_msg = str(e).lower()
+        
+        
+        if "rate_limit" in error_msg or "429" in error_msg or "quota" in error_msg:
+            return "✈️ Captain's orders: The pilot is out of fuel (free-tier limit reached). We're refueling the tanks. Please try your request again in a few minutes!"
+        
+        
+        if "context_length" in error_msg or "too many tokens" in error_msg:
+            return "✈️ The cargo hold is too full! These code chunks are too large for the flight. Try a more specific question."
+            
+        
+        return f"✈️ Flight error: The radar is offline. Our engineers are looking into it. (Details: {str(e)})"
+
