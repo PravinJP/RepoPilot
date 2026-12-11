@@ -3,12 +3,12 @@ import { useLocation } from 'react-router-dom';
 import { Sidebar } from '../components/workspace/Sidebar';
 import { ChatArea } from '../components/workspace/ChatArea';
 import { EvidencePanel } from '../components/workspace/EvidencePanel';
-import { Message, EvidenceChunk } from '../types';
+import type{ Message, EvidenceChunk } from '../types';
 import { apiClient } from '../api/client';
 
 export function Workspace() {
   const location = useLocation();
-  // Destructure repoId from the state. Fallback to 11 just in case, but it should exist.
+  
   const { repoName = 'httpie/cli', repoId = 11 } = location.state || {}; 
   
   const [activeRepo, setActiveRepo] = useState(repoName);
@@ -23,7 +23,7 @@ export function Workspace() {
     setIsLoading(true);
 
     try {
-      // Use the dynamic repoId here
+      
       const response = await apiClient.queryRepo(repoId, text);
       
       const newChunks: EvidenceChunk[] = response.sources.map((src: any, i: number) => ({
@@ -64,7 +64,7 @@ export function Workspace() {
         messages={messages} 
         onSendMessage={handleSendMessage} 
         onCitationClick={setActiveCitationId}
-        isLoading={isLoading} // Passing the loading state
+        isLoading={isLoading}
       />
       <EvidencePanel chunks={chunks} activeCitationId={activeCitationId} />
     </div>

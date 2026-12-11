@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://127.0.0.1:8000';
+const API_BASE_URL = 'https://repopilot-anfk.onrender.com';
 
 export interface RepoResponse {
   id: number;
@@ -15,7 +15,7 @@ export interface QueryResponse {
 }
 
 export const apiClient = {
-  // 1. Kick off ingestion
+  
   async ingestRepo(url: string): Promise<RepoResponse> {
     const response = await fetch(`${API_BASE_URL}/repos`, {
       method: 'POST',
@@ -30,7 +30,7 @@ export const apiClient = {
     return response.json();
   },
 
-  // 2. Ask a question
+  
   async queryRepo(repoId: number, question: string): Promise<QueryResponse> {
     const response = await fetch(`${API_BASE_URL}/repos/${repoId}/query`, {
       method: 'POST',

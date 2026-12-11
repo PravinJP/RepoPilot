@@ -29,7 +29,7 @@ export function Home() {
       
       const repo = await apiClient.ingestRepo(url);
       
-      // Navigate to processing page, passing the repo ID and name
+      
       const repoName = url.replace(/^https?:\/\/github\.com\//i, '').replace(/\/$/, '');
       navigate('/processing', { 
         state: { 
