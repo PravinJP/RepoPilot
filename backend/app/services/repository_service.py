@@ -20,34 +20,41 @@ class RepositoryService:
         self.repo_repo = RepositoryRepository(db)
 
     def ingest_from_url(self, url: str) -> dict:
+        # 1. Format bare "owner/repo" inputs
+        if not url.startswith("http"):
+            url = f"https://github.com/{url}"
+
         if "github.com" not in url:
             raise ValueError("Only GitHub URLs are supported")
 
-        # --- NEW: Check if the repo is public before cloning ---
+        # 2. Relaxed GitHub API check
         api_url = url.replace("https://github.com/", "https://api.github.com/repos/").rstrip("/").replace(".git", "")
         
         try:
             response = requests.get(api_url, timeout=5)
             if response.status_code == 404:
                 raise ValueError("Repository not found. It may be a private repository or the URL is incorrect.")
-            elif response.status_code != 200:
-                raise ValueError(f"GitHub API error: {response.status_code}. Please try again.")
+            # We intentionally ignore non-200 responses (like 403 rate limits) 
+            # to let the clone attempt proceed.
         except requests.exceptions.RequestException:
-            raise ValueError("Could not reach GitHub to verify the repository. Please check your internet connection.")
-        # ---------------------------------------------------------
+            # If GitHub API is unreachable, we log a warning and let the clone try anyway.
+            print(f"Warning: Could not verify {url} via GitHub API. Proceeding with clone.")
 
+        # 3. Create DB Record
         repo_record = self.repo_repo.create(url)
 
         repo_name = url.rstrip("/").split("/")[-1].replace(".git", "")
         local_path = CLONE_BASE_DIR / f"{repo_record.id}_{repo_name}"
 
         try:
+            # 4. Clone the repo
             if local_path.exists():
                 shutil.rmtree(local_path)
 
             CLONE_BASE_DIR.mkdir(parents=True, exist_ok=True)
             GitRepo.clone_from(url, str(local_path), depth=1)
 
+            # 5. Walk files and parse AST
             files = walk_python_files(str(local_path))
             if not files:
                 raise ValueError("No Python files found in repository")
@@ -61,10 +68,12 @@ class RepositoryService:
                     chunk["repository_id"] = repo_record.id
                     all_chunks.append(chunk)
 
+            # 6. Save chunks to DB
             if all_chunks:
                 self.db.add_all([CodeChunk(**c) for c in all_chunks])
                 self.db.commit()
 
+            # 7. Update status to ready
             updated = self.repo_repo.update_status(
                 repo_record.id,
                 status="ready",
@@ -72,6 +81,7 @@ class RepositoryService:
                 local_path=str(local_path),
             )
             
+            # 8. Trigger embeddings
             print(f"Starting embeddings for repo {repo_record.id}...")
             embed_all_chunks(self.db, repo_record.id)
 
@@ -84,6 +94,7 @@ class RepositoryService:
             }
 
         except Exception as e:
+            # 9. Handle failure
             self.repo_repo.update_status(repo_record.id, status="failed")
             if local_path.exists():
                 try:
