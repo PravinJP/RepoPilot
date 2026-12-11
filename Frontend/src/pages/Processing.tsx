@@ -7,68 +7,49 @@ export function Processing() {
   const navigate = useNavigate();
   
   
-  const { url, repoName } = location.state || { url: '', repoName: 'Unknown Repo' };
+  const { repoName = 'Unknown Repo', repoId, localPath = 'Pending clone...' } = location.state || {};
 
   const [currentStep, setCurrentStep] = useState(1);
   const [progress, setProgress] = useState(0);
-  const [localPath, setLocalPath] = useState('Pending clone...');
 
   useEffect(() => {
-    if (!url) {
+    if (!repoId) {
       navigate('/'); 
       return;
     }
 
     
-    const startIngestion = async () => {
-      try {
-        const response = await fetch('http://localhost:8000/repos', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url })
-        });
-        const data = await response.json();
-        
-        if (!response.ok) {
-          throw new Error(data.detail || 'Ingestion failed');
-        }
-
-        
-        setLocalPath(data.local_path);
-        setCurrentStep(5);
-        setProgress(100);
-        
-        setTimeout(() => navigate('/chat'), 1500);
-
-      } catch (error) {
-        console.error('Ingestion error:', error);
-        
-        navigate('/', { state: { error: error.message } });
-      }
-    };
-
-    
     const progressInterval = setInterval(() => {
       setProgress((prev) => {
-        if (prev >= 90) return 90; // Hold at 90% until API returns
+        if (prev >= 95) return 95; 
         return prev + 1;
       });
-    }, 300);
+    }, 400);
 
     const stepInterval = setInterval(() => {
       setCurrentStep((prev) => {
         if (prev >= 4) return 4;
         return prev + 1;
       });
-    }, 3000);
+    }, 4000);
 
-    startIngestion();
+    
+    const finishTimeout = setTimeout(() => {
+      setProgress(100);
+      setCurrentStep(5);
+      
+      setTimeout(() => {
+        
+        navigate('/workspace', { state: { repoName, repoId } });
+      }, 1500);
+    }, 15000); 
 
     return () => {
       clearInterval(progressInterval);
       clearInterval(stepInterval);
+      clearTimeout(finishTimeout);
     };
-  }, [url, navigate]);
+  }, [navigate, repoName, repoId]);
 
   return (
     <div className="min-h-screen w-full bg-grid-spotlight flex items-center justify-center p-6">

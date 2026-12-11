@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import type{ Message, EvidenceChunk } from '../../types';
+import type { Message, EvidenceChunk } from '../../types';
 import { ChatMessage } from './ChatMessage';
 
 interface ChatAreaProps {
@@ -7,6 +7,7 @@ interface ChatAreaProps {
   messages: Message[];
   onSendMessage: (text: string) => void;
   onCitationClick: (id: string) => void;
+  isLoading: boolean; // Added this
 }
 
 const SUGGESTIONS = [
@@ -15,26 +16,27 @@ const SUGGESTIONS = [
   "Where is the entry point?"
 ];
 
-export function ChatArea({ activeRepo, messages, onSendMessage, onCitationClick }: ChatAreaProps) {
+export function ChatArea({ activeRepo, messages, onSendMessage, onCitationClick, isLoading }: ChatAreaProps) {
   const [input, setInput] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, isLoading]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim() || isLoading) return;
     onSendMessage(input);
     setInput('');
   };
 
   return (
     <main className="flex-1 min-w-0 flex flex-col bg-grid-spotlight min-h-screen relative">
-      {/* Header */}
+      
       <header className="px-6 py-3 border-b border-outline bg-surface-low/80 flex items-center justify-between gap-3 shrink-0 z-10 backdrop-blur-sm">
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-[18px] text-muted">📄</span>
@@ -61,7 +63,8 @@ export function ChatArea({ activeRepo, messages, onSendMessage, onCitationClick 
                 <button 
                   key={s}
                   onClick={() => onSendMessage(s)}
-                  className="text-left p-3 rounded-sm bg-surface border border-outline hover:border-accent transition-colors flex flex-col justify-between h-24"
+                  disabled={isLoading}
+                  className="text-left p-3 rounded-sm bg-surface border border-outline hover:border-accent transition-colors flex flex-col justify-between h-24 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span className="text-[18px] text-accent mb-2">✨</span>
                   <p className="text-[13px] font-medium text-white">{s}</p>
@@ -70,9 +73,21 @@ export function ChatArea({ activeRepo, messages, onSendMessage, onCitationClick 
             </div>
           </div>
         ) : (
-          messages.map((msg) => (
-            <ChatMessage key={msg.id} message={msg} onCitationClick={onCitationClick} />
-          ))
+          <>
+            {messages.map((msg) => (
+              <ChatMessage key={msg.id} message={msg} onCitationClick={onCitationClick} />
+            ))}
+            
+            
+            {isLoading && (
+              <div className="flex justify-start">
+                <div className="flex items-center gap-3 px-2 py-1">
+                  <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                  <span className="text-[13px] font-medium text-muted">RepoPilot is scanning the codebase...</span>
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
 
@@ -83,14 +98,16 @@ export function ChatArea({ activeRepo, messages, onSendMessage, onCitationClick 
             type="text" 
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about this codebase..." 
-            className="flex-1 rounded-sm bg-black border border-outline px-3 py-2 text-[14px] text-white placeholder:text-muted focus:border-accent focus:outline-none"
+            placeholder={isLoading ? "Waiting for response..." : "Ask about this codebase..."}
+            disabled={isLoading}
+            className="flex-1 rounded-sm bg-black border border-outline px-3 py-2 text-[14px] text-white placeholder:text-muted focus:border-accent focus:outline-none disabled:opacity-50"
           />
           <button 
             type="submit" 
-            className="px-4 py-2 rounded-sm bg-primary text-white border border-accent hover:bg-blue-600 transition-colors shrink-0"
+            disabled={isLoading || !input.trim()}
+            className="px-4 py-2 rounded-sm bg-primary text-white border border-accent hover:bg-blue-600 transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <span className="text-[12px] font-medium">Send</span>
+            <span className="text-[12px] font-medium">{isLoading ? 'Wait...' : 'Send'}</span>
           </button>
         </form>
       </footer>

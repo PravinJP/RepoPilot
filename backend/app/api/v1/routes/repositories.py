@@ -37,9 +37,10 @@ def query_repository(repo_id: int, request: QueryRequest, db: Session = Depends(
                 {
                     "file": c["file_path"],
                     "lines": f"{c['line_start']}-{c['line_end']}",
-                }
-                for c in chunks
-            ],
+                    "content": c["content"],    # <--- ADD THIS
+                    "distance": c["distance"]   # <--- ADD THIS
+                } for c in chunks
+            ]
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

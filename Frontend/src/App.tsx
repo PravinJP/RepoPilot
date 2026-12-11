@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { Home } from './pages/Home';
 import { Processing } from './pages/Processing';
-import { Workspace } from './pages/Workspace'; // <-- New Import
+import { Workspace } from './pages/Workspace'; 
 
 function App() {
   return (
