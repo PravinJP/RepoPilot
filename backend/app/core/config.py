@@ -9,7 +9,7 @@ class Settings(BaseSettings):
 
     app_name: str = "RepoPilot Core"
     debug: bool = False
-    database_url: str = "postgresql://neondb_owner:npg_IXQEF5PHnZ2h@ep-rapid-dawn-bdy0ul3x-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+    database_url: str = "postgresql+psycopg://neondb_owner:npg_IXQEF5PHnZ2h@ep-rapid-dawn-bdy0ul3x-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
     gemini_api_key: str = ""
     groq_api_key: str = ""
 
