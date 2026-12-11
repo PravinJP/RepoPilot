@@ -12,13 +12,16 @@ def generate_answer(question: str, chunks: list[dict]) -> str:
     
     context_str = "\n".join(context_parts)
 
-    
     system_prompt = """You are an expert AI software engineer.
 Your task is to answer the user's question using ONLY the provided code snippets.
 If the code does not contain the answer, say "I cannot answer this based on the provided code."
-Whenever you make a statement, you MUST cite the file and line number using the format [file_path:line_start-line_end]."""
 
-    
+Format your answer using Markdown for readability:
+- Use bold text for key terms.
+- Use bullet points if listing multiple steps or concepts.
+- Use backticks for code symbols (e.g., `main()`).
+- Whenever you make a statement, you MUST cite the file and line number using the format [file_path:line_start-line_end]."""
+
     user_prompt = f"""Here are the code snippets from the repository:
 {context_str}
 
