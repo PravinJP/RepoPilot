@@ -1,10 +1,21 @@
-from fastapi_offline import FastAPIOffline
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.routes.repositories import router as repos_router
 from app.core.config import settings
 from app.core.database import check_connection
 
-app = FastAPIOffline(title=settings.app_name)
+app = FastAPI(title=settings.app_name)
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 app.include_router(repos_router)
 
@@ -21,6 +32,3 @@ def health():
         "status": "ok" if db_ok else "degraded",
         "db": "connected" if db_ok else "disconnected",
     }
-
-
-#uvicorn app.main:app --reload --reload-dir app --port 8000
