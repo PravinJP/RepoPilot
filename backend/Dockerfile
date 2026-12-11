@@ -1,6 +1,7 @@
 FROM python:3.10-slim
 
 WORKDIR /app
+ENV GIT_PYTHON_REFRESH=quiet
 
 # Install system dependencies if needed (psycopg2 might need libpq)
 RUN apt-get update && apt-get install -y libpq-dev gcc && rm -rf /var/lib/apt/lists/*
