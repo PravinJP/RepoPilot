@@ -9,7 +9,7 @@ class Settings(BaseSettings):
 
     app_name: str = "RepoPilot Core"
     debug: bool = False
-    database_url: str = ""
+    database_url: str = "postgresql+psycopg://user:pass@localhost:5432/mydatabase"
 
     gemini_api_key: str = ""
     groq_api_key: str = ""
