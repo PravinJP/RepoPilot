@@ -22,20 +22,16 @@ def retrieve_relevant_chunks(db: Session, repository_id: int, question: str, top
     except Exception as e:
         raise RuntimeError(f"Failed to embed question: {e}")
 
-    # Extract keywords from the question (simple approach)
-    # Remove common words like "what", "is", "the", "how", etc.
+    
     stop_words = {"what", "is", "the", "how", "does", "where", "are", "in", "to", "a", "an", "of", "for", "and", "or"}
     keywords = [w.strip("?,.!") for w in question.lower().split() if w.lower() not in stop_words and len(w) > 2]
 
-    # 2. Execute Hybrid Query
-    # We use pgvector for the semantic part, and a simple ILIKE for the keyword part.
-    # We combine them by taking the union and sorting by distance.
     
     vector_str = f"[{','.join(str(v) for v in query_vector)}]"
     
-    # If we have keywords, we search for them. Otherwise, just vector search.
+    
     if keywords:
-        # Build a dynamic OR clause for keywords
+        
         keyword_conditions = " OR ".join([f"c.content ILIKE '%{kw}%'" for kw in keywords])
         keyword_sql = f"OR ({keyword_conditions})"
     else:

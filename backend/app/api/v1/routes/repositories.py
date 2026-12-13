@@ -37,8 +37,8 @@ def query_repository(repo_id: int, request: QueryRequest, db: Session = Depends(
                 {
                     "file": c["file_path"],
                     "lines": f"{c['line_start']}-{c['line_end']}",
-                    "content": c["content"],    # <--- ADD THIS
-                    "distance": c["distance"]   # <--- ADD THIS
+                    "content": c["content"],    
+                    "distance": c["distance"]   
                 } for c in chunks
             ]
         }
