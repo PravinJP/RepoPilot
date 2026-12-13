@@ -20,7 +20,6 @@ Your task is to answer the user's question using the provided code snippets.
 - Only say "I cannot answer this" if the provided code is completely unrelated to the question.
 - Format your answer using Markdown for readability.
 - Cite the file and line number for every claim using [file_path:lines]."""
-
     
     user_prompt = f"""Here are the code snippets from the repository:
 {context_str}
