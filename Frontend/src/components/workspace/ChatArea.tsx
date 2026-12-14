@@ -51,15 +51,35 @@ export function ChatArea({ activeRepo, fileCount, messages, onSendMessage, onCit
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-6">
         {messages.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center text-center gap-6 mt-20">
-            {/* ... Empty state UI ... */}
-            <h2 className="text-[24px] font-semibold text-white">Ask anything about this repository.</h2>
-            {/* ... Suggestions ... */}
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-10 h-10 rounded-sm bg-surface border border-outline flex items-center justify-center mb-2">
+                <span className="text-[20px] text-accent">💻</span>
+              </div>
+              <h2 className="text-[24px] font-semibold text-white">Ask anything about this repository.</h2>
+              <p className="text-[14px] text-muted max-w-md">Query architecture, request flows, or specific symbols with grounded line-level citations.</p>
+            </div>
+            
+            {/* SUGGESTIONS RENDERED HERE */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-2xl">
+              {SUGGESTIONS.map((s) => (
+                <button 
+                  key={s}
+                  onClick={() => onSendMessage(s)}
+                  disabled={isLoading}
+                  className="text-left p-3 rounded-sm bg-surface border border-outline hover:border-accent transition-colors flex flex-col justify-between h-24 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <span className="text-[18px] text-accent mb-2">✨</span>
+                  <p className="text-[13px] font-medium text-white">{s}</p>
+                </button>
+              ))}
+            </div>
           </div>
         ) : (
           <>
             {messages.map((msg) => (
               <ChatMessage key={msg.id} message={msg} onCitationClick={onCitationClick} />
             ))}
+            
             {isLoading && (
               <div className="flex justify-start">
                 <div className="flex items-center gap-3 px-2 py-1">
