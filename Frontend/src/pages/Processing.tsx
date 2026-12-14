@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { ProcessingCard } from '../components/ProcessingCard';
-import { apiClient } from '../api/client';
+import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { ProcessingCard } from "../components/ProcessingCard";
+import { apiClient } from "../api/client";
 
 export function Processing() {
   const location = useLocation();
@@ -10,60 +10,64 @@ export function Processing() {
 
   const [currentStep, setCurrentStep] = useState(1);
   const [progress, setProgress] = useState(0);
-  const [repoName, setRepoName] = useState('Loading...');
-  const [localPath, setLocalPath] = useState('Cloning...');
+  const [repoName, setRepoName] = useState("Loading...");
+  const [localPath, setLocalPath] = useState("Cloning...");
   const [fileCount, setFileCount] = useState(0);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (!url) {
-      navigate('/');
+      navigate("/");
       return;
     }
 
-    let progressTimer: NodeJS.Timeout;
-    let stepTimer: NodeJS.Timeout;
+    let progressTimer: ReturnType<typeof setInterval>;
+    let stepTimer: ReturnType<typeof setInterval>;
 
     const simulateProgress = () => {
       progressTimer = setInterval(() => {
-        setProgress(prev => prev >= 95 ? 95 : prev + 1);
+        setProgress((prev) => (prev >= 95 ? 95 : prev + 1));
       }, 400);
-      
+
       stepTimer = setInterval(() => {
-        setCurrentStep(prev => prev >= 4 ? 4 : prev + 1);
+        setCurrentStep((prev) => (prev >= 4 ? 4 : prev + 1));
       }, 4000);
     };
 
     const ingest = async () => {
       simulateProgress();
-      
+
       try {
         const repo = await apiClient.ingestRepo(url);
-        const formattedName = url.replace(/^https?:\/\/github\.com\//i, '').replace(/\/$/, '');
-        
+        const formattedName = url
+          .replace(/^https?:\/\/github\.com\//i, "")
+          .replace(/\/$/, "");
+
         setRepoName(formattedName);
         setLocalPath(repo.local_path);
         setFileCount(repo.file_count);
-        
+
         setProgress(100);
         setCurrentStep(5);
 
         // Save to LocalStorage
-        const recent = JSON.parse(localStorage.getItem('recentRepos') || '[]');
+        const recent = JSON.parse(localStorage.getItem("recentRepos") || "[]");
         const newRepo = { name: formattedName, url: url };
-        localStorage.setItem('recentRepos', JSON.stringify(
-          [newRepo, ...recent.filter((r: any) => r.url !== url)].slice(0, 3)
-        ));
+        localStorage.setItem(
+          "recentRepos",
+          JSON.stringify(
+            [newRepo, ...recent.filter((r: any) => r.url !== url)].slice(0, 3),
+          ),
+        );
 
         clearInterval(progressTimer);
         clearInterval(stepTimer);
 
         setTimeout(() => {
-          navigate('/workspace', { 
-            state: { repoId: repo.id, repoName: formattedName } 
+          navigate("/workspace", {
+            state: { repoId: repo.id, repoName: formattedName },
           });
         }, 1500);
-
       } catch (err: any) {
         clearInterval(progressTimer);
         clearInterval(stepTimer);
@@ -86,16 +90,19 @@ export function Processing() {
         <div className="bg-surface border border-error p-6 rounded text-center max-w-md">
           <p className="text-error font-bold mb-2">Ingestion Failed</p>
           <p className="text-white text-sm mb-4">{error}</p>
-          <button onClick={() => navigate('/')} className="bg-primary text-white px-4 py-2 rounded">
+          <button
+            onClick={() => navigate("/")}
+            className="bg-primary text-white px-4 py-2 rounded"
+          >
             Go Back
           </button>
         </div>
       ) : (
-        <ProcessingCard 
-          repoName={repoName} 
-          localPath={localPath} 
-          currentStep={currentStep} 
-          progressPercent={progress} 
+        <ProcessingCard
+          repoName={repoName}
+          localPath={localPath}
+          currentStep={currentStep}
+          progressPercent={progress}
           fileCount={fileCount}
         />
       )}

@@ -3,6 +3,7 @@ interface ProcessingCardProps {
   localPath: string;
   currentStep: number; 
   progressPercent: number; 
+  fileCount: number; 
 }
 
 export function ProcessingCard({ repoName, localPath, currentStep, progressPercent }: ProcessingCardProps) {
