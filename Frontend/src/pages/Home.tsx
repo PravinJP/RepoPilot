@@ -4,44 +4,23 @@ import { Header } from '../components/Header';
 import { Input } from '../components/ui/Input';
 import { Button } from '../components/ui/Button';
 import { SampleRepos } from '../components/SampleRepos';
-import { apiClient } from '../api/client';
 
 export function Home() {
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleAnalyze = async (e: React.FormEvent) => {
+  const handleAnalyze = (e: React.FormEvent) => {
     e.preventDefault();
     if (!url) return;
 
-    
     if (!url.includes('github.com')) {
-      setError('Please enter a valid GitHub URL.');
+      setError('Please enter a valid GitHub URL (e.g., https://github.com/owner/repo).');
       return;
     }
 
-    setError('');
-    setIsLoading(true);
-
-    try {
-      
-      const repo = await apiClient.ingestRepo(url);
-      
-      
-      const repoName = url.replace(/^https?:\/\/github\.com\//i, '').replace(/\/$/, '');
-      navigate('/processing', { 
-        state: { 
-          repoId: repo.id, 
-          repoName: repoName,
-          localPath: repo.local_path
-        } 
-      });
-    } catch (err: any) {
-      setError(err.message || 'Something went wrong. Please try again.');
-      setIsLoading(false);
-    }
+    // Navigate immediately, the Processing page will handle the API call
+    navigate('/processing', { state: { url } });
   };
 
   return (
@@ -72,14 +51,17 @@ export function Home() {
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 className="flex-1"
-                disabled={isLoading}
               />
-              <Button type="submit" className="w-full md:w-auto h-[64px]" disabled={isLoading}>
-                {isLoading ? 'Starting...' : 'Analyze Repo'}
+              <Button type="submit" className="w-full md:w-auto h-[64px]">
+                Analyze Repo
               </Button>
             </form>
             {error && <p className="text-error text-[12px] text-left w-full pl-1">{error}</p>}
-            {!error && <p className="text-[11px] font-medium text-muted text-left w-full pl-1">Only Python repositories are supported in MVP.</p>}
+            {!error && (
+              <p className="text-[11px] font-medium text-muted text-left w-full pl-1">
+                Paste the full URL (including https://). Only Python repos are supported in MVP.
+              </p>
+            )}
           </div>
 
           <SampleRepos onSelect={setUrl} />
