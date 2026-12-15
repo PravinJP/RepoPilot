@@ -35,7 +35,9 @@ export function ChatArea({ activeRepo, fileCount, messages, onSendMessage, onCit
   };
 
   return (
-    <main className="flex-1 min-w-0 flex flex-col bg-grid-spotlight min-h-screen relative">
+    <main className="flex-1 min-w-0 flex flex-col bg-grid-spotlight h-screen max-h-screen relative overflow-hidden">
+      
+      
       <header className="px-6 py-3 border-b border-outline bg-surface-low/80 flex items-center justify-between gap-3 shrink-0 z-10 backdrop-blur-sm">
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-[18px] text-muted">📄</span>
@@ -48,7 +50,11 @@ export function ChatArea({ activeRepo, fileCount, messages, onSendMessage, onCit
         </div>
       </header>
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-6">
+      
+      <div 
+        ref={scrollRef} 
+        className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-6"
+      >
         {messages.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center text-center gap-6 mt-20">
             <div className="flex flex-col items-center gap-2">
@@ -58,7 +64,6 @@ export function ChatArea({ activeRepo, fileCount, messages, onSendMessage, onCit
               <h2 className="text-[24px] font-semibold text-white">Ask anything about this repository.</h2>
               <p className="text-[14px] text-muted max-w-md">Query architecture, request flows, or specific symbols with grounded line-level citations.</p>
             </div>
-            
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-2xl">
               {SUGGESTIONS.map((s) => (
@@ -79,7 +84,6 @@ export function ChatArea({ activeRepo, fileCount, messages, onSendMessage, onCit
             {messages.map((msg) => (
               <ChatMessage key={msg.id} message={msg} onCitationClick={onCitationClick} />
             ))}
-            
             {isLoading && (
               <div className="flex justify-start">
                 <div className="flex items-center gap-3 px-2 py-1">
@@ -92,7 +96,8 @@ export function ChatArea({ activeRepo, fileCount, messages, onSendMessage, onCit
         )}
       </div>
 
-      <footer className="px-6 py-4 border-t border-outline bg-surface-low shrink-0">
+      
+      <footer className="px-6 py-4 border-t border-outline bg-surface-low shrink-0 z-10">
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
           <input 
             type="text" 
