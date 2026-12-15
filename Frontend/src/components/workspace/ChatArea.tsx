@@ -59,7 +59,7 @@ export function ChatArea({ activeRepo, fileCount, messages, onSendMessage, onCit
               <p className="text-[14px] text-muted max-w-md">Query architecture, request flows, or specific symbols with grounded line-level citations.</p>
             </div>
             
-            {/* SUGGESTIONS RENDERED HERE */}
+            
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-2xl">
               {SUGGESTIONS.map((s) => (
                 <button 
