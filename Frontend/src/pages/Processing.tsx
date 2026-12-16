@@ -51,14 +51,12 @@ export function Processing() {
         setCurrentStep(5);
 
         // Save to LocalStorage
-        const recent = JSON.parse(localStorage.getItem("recentRepos") || "[]");
-        const newRepo = { name: formattedName, url: url };
-        localStorage.setItem(
-          "recentRepos",
-          JSON.stringify(
-            [newRepo, ...recent.filter((r: any) => r.url !== url)].slice(0, 3),
-          ),
-        );
+        // Inside the try block, after the API returns `repo`:
+const recent = JSON.parse(localStorage.getItem('recentRepos') || '[]');
+const newRepo = { id: repo.id, name: formattedName, url: url };
+localStorage.setItem('recentRepos', JSON.stringify(
+  [newRepo, ...recent.filter((r: any) => r.url !== url)].slice(0, 10)
+));
 
         clearInterval(progressTimer);
         clearInterval(stepTimer);

@@ -20,3 +20,9 @@ export interface Message {
   content: string;
   sources?: EvidenceChunk[];
 }
+
+export interface RepoMetadata {
+  id: number;
+  name: string;
+  url: string;
+}

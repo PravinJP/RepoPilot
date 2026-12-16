@@ -13,7 +13,9 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = ""
     groq_api_key: str = ""
-    
+    jwt_secret_key: str = ""
+    brevo_api_key: str = ""
+    email_from: str = ""
 
 
 settings = Settings()
