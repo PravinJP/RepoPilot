@@ -25,7 +25,7 @@ export function Auth() {
     setIsLoading(true);
     try {
       await login(email, password);
-      navigate('/workspace');
+navigate('/'); 
     } catch (err: any) {
       setError(err.message || 'Login failed');
     } finally {
@@ -51,7 +51,7 @@ export function Auth() {
     setIsLoading(true);
     try {
       await signup(email, password);
-      navigate('/workspace');
+navigate('/'); 
     } catch (err: any) {
       setError(err.message || 'Signup failed');
     } finally {

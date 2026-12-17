@@ -19,7 +19,6 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
 
-  
   useEffect(() => {
     const stored = localStorage.getItem('repopilot_auth');
     if (stored) {

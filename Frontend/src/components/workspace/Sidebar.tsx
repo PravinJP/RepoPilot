@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { RepoMetadata } from '../../types';
+import { useAuth } from '../../context/AuthContext';
+
 
 export function Sidebar({ 
   activeRepoName, 
@@ -11,11 +13,14 @@ export function Sidebar({
 }) {
   const navigate = useNavigate();
   const [repos, setRepos] = useState<RepoMetadata[]>([]);
+  const { user } = useAuth();
+const storageKey = user ? `recentRepos_${user.id}` : 'recentRepos_guest';
+
 
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem('recentRepos') || '[]');
-    setRepos(stored);
-  }, [activeRepoName]);
+  const stored = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  setRepos(stored);
+}, [storageKey]);
 
   return (
     <aside className="w-full lg:w-[280px] shrink-0 bg-surface-low border-r border-outline flex flex-col justify-between h-screen max-h-screen">

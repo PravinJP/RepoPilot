@@ -14,6 +14,9 @@ export function Processing() {
   const [localPath, setLocalPath] = useState("Cloning...");
   const [fileCount, setFileCount] = useState(0);
   const [error, setError] = useState("");
+  const { user } = useAuth();
+ const storageKey = user ? `recentRepos_${user.id}` : 'recentRepos_guest';
+
 
   useEffect(() => {
     if (!url) {
@@ -50,11 +53,10 @@ export function Processing() {
         setProgress(100);
         setCurrentStep(5);
 
-        // Save to LocalStorage
-        // Inside the try block, after the API returns `repo`:
-const recent = JSON.parse(localStorage.getItem('recentRepos') || '[]');
+        
+const recent = JSON.parse(localStorage.getItem(storageKey) || '[]');
 const newRepo = { id: repo.id, name: formattedName, url: url };
-localStorage.setItem('recentRepos', JSON.stringify(
+localStorage.setItem(storageKey, JSON.stringify(
   [newRepo, ...recent.filter((r: any) => r.url !== url)].slice(0, 10)
 ));
 

@@ -24,7 +24,7 @@ export function Header() {
         
         {user ? (
           <>
-            <span className="text-[12px] text-muted">{user.email}</span>
+            <span className="text-[12px] text-muted">Hi, {user.email}</span>
             <button 
               onClick={logout} 
               className="text-[12px] text-red-400 hover:text-red-300 transition-colors"

@@ -4,10 +4,14 @@ import { Header } from '../components/Header';
 import { Input } from '../components/ui/Input';
 import { Button } from '../components/ui/Button';
 import { SampleRepos } from '../components/SampleRepos';
+import { useAuth } from '../context/AuthContext';
+
 
 export function Home() {
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
+  const { user } = useAuth();
+
   const navigate = useNavigate();
 
   const handleAnalyze = (e: React.FormEvent) => {
@@ -36,7 +40,11 @@ export function Home() {
               <span className="text-[12px] font-medium text-white">AI Software Engineer</span>
             </div>
             <h1 className="text-3xl md:text-[44px] md:leading-[52px] font-bold text-white tracking-tight">
-              Understand any codebase in seconds.
+              {user && (
+  <p className="text-[12px] text-muted">
+    You're logged in. Upload a new repo below to start.
+  </p>
+)}
             </h1>
             <p className="text-[14px] text-muted max-w-xl">
               Paste a GitHub repository. RepoPilot parses the code, indexes it, and lets you ask questions with verified file citations.

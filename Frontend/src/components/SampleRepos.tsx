@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { useAuth } from '../context/AuthContext';
+
 
 interface RecentRepo {
   name: string;
@@ -7,20 +9,17 @@ interface RecentRepo {
 
 export function SampleRepos({ onSelect }: { onSelect: (url: string) => void }) {
   const [recentRepos, setRecentRepos] = useState<RecentRepo[]>([]);
+  const { user } = useAuth();
+const storageKey = user ? `recentRepos_${user.id}` : 'recentRepos_guest';
+
 
   useEffect(() => {
-    // This is safe: state is only set once on mount
-    const stored = localStorage.getItem('recentRepos');
-    if (stored) {
-      setRecentRepos(JSON.parse(stored));
-    } else {
-      setRecentRepos([
-        { name: 'httpie/cli', url: 'https://github.com/httpie/cli' },
+  const stored = localStorage.getItem(storageKey);
+  if (stored) setRecentRepos(JSON.parse(stored));
+  else setRecentRepos([{ name: 'httpie/cli', url: 'https://github.com/httpie/cli' },
         { name: 'pallets/flask', url: 'https://github.com/pallets/flask' },
-        { name: 'psf/requests', url: 'https://github.com/psf/requests' },
-      ]);
-    }
-  }, []);
+        { name: 'psf/requests', url: 'https://github.com/psf/requests' },]);
+}, [storageKey]);
 
   return (
     <section className="w-full flex flex-col gap-3 pt-4">
