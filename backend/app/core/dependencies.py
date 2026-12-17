@@ -6,7 +6,7 @@ from app.core.database import get_db
 from app.core.security import decode_access_token
 from app.models.user import User
 
-# This line tells Swagger to show the green "Authorize" padlock button
+
 security = HTTPBearer(auto_error=False)
 
 
