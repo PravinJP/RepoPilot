@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ProcessingCard } from "../components/ProcessingCard";
 import { apiClient } from "../api/client";
+import { useAuth } from "../context/AuthContext";
 
 export function Processing() {
   const location = useLocation();
