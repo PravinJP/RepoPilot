@@ -1,6 +1,6 @@
+import { useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.png';
 import { Badge } from '../components/ui/Badge';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export function Header() {
@@ -21,13 +21,22 @@ export function Header() {
         <a href="#docs" className="text-[13px] font-medium text-muted hover:text-white transition-colors">
           Docs
         </a>
+        
         {user ? (
           <>
             <span className="text-[12px] text-muted">{user.email}</span>
-            <button onClick={logout} className="text-[12px] text-red-400 hover:text-red-300">Logout</button>
+            <button 
+              onClick={logout} 
+              className="text-[12px] text-red-400 hover:text-red-300 transition-colors"
+            >
+              Logout
+            </button>
           </>
         ) : (
-          <button onClick={() => navigate('/auth')} className="px-3 py-1.5 rounded-sm bg-primary text-white text-[12px] font-medium hover:bg-blue-600 transition-colors">
+          <button 
+            onClick={() => navigate('/auth')} 
+            className="px-3 py-1.5 rounded-sm bg-primary text-white text-[12px] font-medium border border-accent hover:bg-blue-600 transition-colors"
+          >
             Login / Sign Up
           </button>
         )}
