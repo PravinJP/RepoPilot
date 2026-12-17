@@ -19,7 +19,7 @@ export function Home() {
       return;
     }
 
-    // Navigate immediately, the Processing page will handle the API call
+    
     navigate('/processing', { state: { url } });
   };
 

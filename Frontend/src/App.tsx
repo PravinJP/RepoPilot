@@ -1,4 +1,3 @@
-// App.tsx
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Home } from './pages/Home';
