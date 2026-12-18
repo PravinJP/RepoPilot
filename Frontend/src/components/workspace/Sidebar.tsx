@@ -26,7 +26,7 @@ const storageKey = user ? `recentRepos_${user.id}` : 'recentRepos_guest';
     <aside className="w-full lg:w-[280px] shrink-0 bg-surface-low border-r border-outline flex flex-col justify-between h-screen max-h-screen">
       <div className="flex flex-col">
         <div className="px-4 py-4 border-b border-outline flex items-center gap-3">
-          <div className="w-10 h-10 rounded-sm bg-surface-high border border-outline flex items-center justify-center shrink-0 overflow-hidden">
+          <div className="w-12 h-12 rounded-sm bg-surface-high border border-outline flex items-center justify-center shrink-0 overflow-hidden">
   <img src={Logo2} alt="RepoPilot Logo" className="w-full h-full object-contain p-1" />
 </div>
           <div className="flex flex-col">
