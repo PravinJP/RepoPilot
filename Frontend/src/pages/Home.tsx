@@ -11,10 +11,11 @@ export function Home() {
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
   const { user } = useAuth();
+  const storageKey = user ? `recentRepos_${user.id}` : 'recentRepos_guest';
 
   const navigate = useNavigate();
 
-  const handleAnalyze = (e: React.FormEvent) => {
+ const handleAnalyze = (e: React.FormEvent) => {
     e.preventDefault();
     if (!url) return;
 
@@ -24,7 +25,26 @@ export function Home() {
     }
 
     
-    navigate('/processing', { state: { url } });
+    const normalizedUrl = url.trim().replace(/\/$/, '');
+    
+    
+    const recent = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    const existing = recent.find((r: any) => r.url === normalizedUrl);
+
+    if (existing && existing.id) {
+      
+      navigate('/workspace', {
+        state: { 
+          repoId: existing.id, 
+          repoName: existing.name,
+          fileCount: existing.fileCount || 0
+        }
+      });
+      return;
+    }
+
+    
+    navigate('/processing', { state: { url: normalizedUrl } });
   };
 
   return (

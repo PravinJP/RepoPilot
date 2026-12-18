@@ -56,7 +56,7 @@ export function Processing() {
 
         
 const recent = JSON.parse(localStorage.getItem(storageKey) || '[]');
-const newRepo = { id: repo.id, name: formattedName, url: url };
+const newRepo = { id: repo.id, name: formattedName, url: url };  // id is critical
 localStorage.setItem(storageKey, JSON.stringify(
   [newRepo, ...recent.filter((r: any) => r.url !== url)].slice(0, 10)
 ));
