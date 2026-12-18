@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { RepoMetadata } from '../../types';
 import { useAuth } from '../../context/AuthContext';
-import Logo2 from '../../assets/logo2.svg';
+import Logo2 from '../../assets/logo2.png';
 
 
 export function Sidebar({ 
