@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { RepoMetadata } from '../../types';
 import { useAuth } from '../../context/AuthContext';
-import logo from '../../assets/logo.png';
+import Logo2 from '../../assets/logo2.svg';
 
 
 export function Sidebar({ 
@@ -28,7 +28,7 @@ const storageKey = user ? `recentRepos_${user.id}` : 'recentRepos_guest';
       <div className="flex flex-col">
         <div className="px-4 py-4 border-b border-outline flex items-center gap-3">
           <div className="w-8 h-8 rounded-sm bg-surface-high border border-outline flex items-center justify-center shrink-0">
-            <img src={logo} alt="RepoPilot Logo" className="h-5 w-auto" />
+            <img src={Logo2} alt="RepoPilot Logo" className="h-5 w-auto" />
           </div>
           <div className="flex flex-col">
             <span className="font-bold text-[18px] text-white tracking-tight">RepoPilot</span>
