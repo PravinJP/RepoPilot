@@ -27,8 +27,7 @@ app.include_router(convo_router)
 def root():
     return {"message": "RepoPilot is running", "app": settings.app_name}
 
-
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health():
     db_ok = check_connection()
     return {
