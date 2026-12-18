@@ -27,7 +27,7 @@ const storageKey = user ? `recentRepos_${user.id}` : 'recentRepos_guest';
       <div className="flex flex-col">
         <div className="px-4 py-4 border-b border-outline flex items-center gap-3">
           <div className="w-8 h-8 rounded-sm bg-surface-high border border-outline flex items-center justify-center shrink-0">
-            <span className="text-[18px] text-accent">📦</span>
+            <img src="logo.png" alt="" />
           </div>
           <div className="flex flex-col">
             <span className="font-bold text-[18px] text-white tracking-tight">RepoPilot</span>
