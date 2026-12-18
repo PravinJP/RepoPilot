@@ -67,6 +67,7 @@ localStorage.setItem(storageKey, JSON.stringify(
         setTimeout(() => {
           navigate("/workspace", {
             state: { repoId: repo.id, repoName: formattedName },
+            replace: true,
           });
         }, 1500);
       } catch (err: any) {
